@@ -56,6 +56,28 @@ book-manager/
 └── README.md
 ```
 
+## 🩹 Troubleshooting
+
+### `pyppeteer.errors.BrowserError: Browser closed unexpectedly` on macOS
+
+On macOS, Gatekeeper may refuse to run the Chromium build that `pyppeteer` downloads automatically, because that build is unsigned. This makes Chromium exit immediately on launch, which `pyppeteer` reports as:
+
+```
+pyppeteer.errors.BrowserError: Browser closed unexpectedly:
+```
+
+You can confirm this is the cause by checking the signature of the downloaded binary:
+
+```bash
+codesign -dv "$HOME/Library/Application Support/pyppeteer/local-chromium/*/chrome-mac/Chromium.app"
+```
+
+If it reports `code object is not signed at all`, work around it by pointing the app at an already-installed, properly signed browser (e.g. Google Chrome) instead of the bundled download. Add this to your `.env`:
+
+```bash
+CHROMIUM_EXECUTABLE_PATH=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+```
+
 ## 📄 License
 This project is licensed under the MIT License. See the [LICENSE](LICENSE.txt) file for details.
 
